@@ -1,0 +1,177 @@
+:root{
+  --bg-deep: #03040a;
+  --bg-grad-1: #040417;
+  --bg-grad-2: #071228;
+  --accent-gold: #d4af37;
+  --accent-teal: #2ad6c9;
+  --glass-blur: 10px;
+  --glass-alpha: 0.12;
+  --card-radius: 14px;
+  --text-muted: #9aa4b2;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--bg-grad-1),var(--bg-grad-2));color:#e6eef6}
+
+.canvas-wrap{position:fixed;inset:0;z-index:0;pointer-events:none}
+#space-canvas{width:100%;height:100%;display:block}
+#space-fallback{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+
+.topbar{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;backdrop-filter:blur(var(--glass-blur));background:linear-gradient(180deg, rgba(255,255,255,var(--glass-alpha)), rgba(255,255,255,0.02));border-bottom:1px solid rgba(255,255,255,0.02)}
+.mission-title h1{margin:0;font-family:'Space Grotesk',Inter, sans-serif;font-weight:600;letter-spacing:0.6px}
+.mission-title .subtitle{margin:0;color:var(--text-muted);font-size:13px}
+.status-row{Display:flex;gap:10px;align-items:center}
+.badge{padding:6px 10px;border-radius:999px;font-weight:600;font-size:13px;opacity:0.95}
+.badge.green{background:linear-gradient(90deg,#0f7b4a,#2ad6c9);color:#02120e}
+.badge.yellow{background:linear-gradient(90deg,#e2b44b,#ffd99a);color:#2a1a00}
+.badge.red{background:linear-gradient(90deg,#b02a2a,#ff7b7b);color:#2a0000}
+.timer{font-variant-numeric:tabular-nums;color:var(--text-muted);background:rgba(255,255,255,0.02);padding:6px 10px;border-radius:8px}
+.btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:inherit;cursor:pointer}
+.btn.small{padding:6px 8px;font-size:13px}
+.btn.primary{background:linear-gradient(90deg,var(--accent-teal),#6fe9d9);color:#041416;border:none}
+.btn.accent{background:linear-gradient(90deg,var(--accent-gold),#ffd57a);color:#1a1306;border:none}
+
+.container{position:relative;z-index:3;display:grid;grid-template-columns:280px 1fr 340px;gap:22px;padding:28px;max-width:1300px;margin:24px auto}
+.left-col,.center-col,.right-col{display:flex;flex-direction:column;gap:18px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:var(--card-radius);padding:18px;box-shadow:0 8px 30px rgba(1,6,12,0.5);backdrop-filter:blur(var(--glass-blur));border:1px solid rgba(255,255,255,0.03)}
+.card h2{margin:0 0 8px 0;font-size:16px}
+.card .muted{color:var(--text-muted);font-size:13px}
+
+.telemetry dl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.telemetry dt{color:var(--text-muted);font-size:13px}
+.telemetry dd{margin:0;font-weight:700}
+
+.hero{min-height:360px;display:flex;flex-direction:column;justify-content:flex-start}
+.hero-canvas-area{flex:1}
+
+.logs{min-height:160px;overflow:hidden}
+.log-lines{height:120px;overflow:auto;font-family:monospace;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.2));padding:8px;border-radius:8px}
+
+.controls label{display:block;margin-top:6px;margin-bottom:6px;color:var(--text-muted)}
+.control-row{display:flex;gap:8px;margin-top:12px}
+input[type=range]{width:100%;appearance:none;height:8px;border-radius:8px;background:linear-gradient(90deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02))}
+
+.rings{display:flex;gap:20px;align-items:center}
+.ring{display:flex;flex-direction:column;align-items:center}
+.progress-ring{width:72px;height:72px}
+.progress-ring .circle-bg{fill:none;stroke:rgba(255,255,255,0.04);stroke-width:3}
+.progress-ring .circle{fill:none;stroke:var(--accent-teal);stroke-width:3;stroke-linecap:round;transform-origin:center;transition:stroke-dasharray 600ms cubic-bezier(.2,.9,.2,1)}
+.ring-label{margin-top:8px;text-align:center;color:var(--text-muted)}
+
+.footer{text-align:center;padding:14px;color:var(--text-muted);z-index:4}
+
+@media (max-width:1000px){
+  .container{grid-template-columns:1fr;max-width:920px;padding:18px}
+  .topbar{flex-direction:column;align-items:flex-start;gap:10px}
+}
+
+/* accessibility focus */
+button:focus, a:focus {outline:3px solid rgba(42,214,201,0.18);outline-offset:3px}
+
+/* subtle animations */
+@media (prefers-reduced-motion: no-preference){
+  .badge{transform-origin:center;animation:badge-pop 2000ms ease-in-out infinite}
+  @keyframes badge-pop{0%,90%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+}
+
+/* small utilities */
+.muted{color:var(--text-muted)}
+
+/* Comments: Add more utility classes as the project expands. */
+
+/* --- Solar system styles --- */
+.solar-system{max-width:1200px;margin:18px auto;overflow:hidden}
+.solar-scene{position:relative;height:260px;background:linear-gradient(180deg, rgba(10,12,20,0.16), rgba(0,0,0,0.35));border-radius:12px;margin-top:12px}
+.solar-scene .orbit{position:absolute;left:50%;top:50%;transform-origin:center center}
+.solar-scene .orbit .orbiter{position:absolute;left:50%;top:50%;transform:translateX(var(--radius)) translateY(-50%)}
+.solar-scene .planet{width:var(--size);height:var(--size);border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.6);transition:transform 280ms cubic-bezier(.2,.9,.2,1),box-shadow 200ms}
+.planet .label{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(6px);padding:6px 8px;border-radius:8px;background:rgba(4,8,14,0.9);color:var(--accent-teal);font-weight:700;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 160ms,transform 160ms}
+.planet:hover{transform:scale(1.6);box-shadow:0 18px 40px rgba(0,0,0,0.7)}
+.planet:hover .label{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* spinning core so tilt + spin don't conflict */
+.planet-core{width:100%;height:100%;border-radius:50%;overflow:hidden;transform-origin:center center}
+.planet-core::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset -6px -8px 18px rgba(0,0,0,0.6)}
+
+/* Planet textures using layered gradients (no external images) */
+.planet.mercury .planet-core{background:radial-gradient(circle at 30% 30%, #bdbdbd 0%, #9e9e9e 45%, #6f6f6f 100%)}
+.planet.venus .planet-core{background:radial-gradient(circle at 40% 25%, #f3d6b1 0%, #caa680 45%, #7f5b3b 100%)}
+.planet.earth .planet-core{background:
+  radial-gradient(circle at 35% 25%, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 30%),
+  linear-gradient(#73b3ff, #1f4f9b),
+  radial-gradient(circle at 60% 60%, #0f5e2d 15%, #0d3b1f 45%);
+  box-shadow: 0 2px 8px rgba(20,40,80,0.6) inset}
+.planet.mars .planet-core{background:linear-gradient(180deg,#d96f57,#b84a39);background-blend-mode:overlay}
+.planet.jupiter .planet-core{background:repeating-linear-gradient(0deg, #e6c69a 0 6px, #d6b383 6px 12px, #c8a579 12px 18px);box-shadow:inset -6px -12px 20px rgba(0,0,0,0.45)}
+.planet.saturn .planet-core{background:linear-gradient(180deg,#f2dbb2,#d8b985);}
+.planet.uranus .planet-core{background:linear-gradient(180deg,#b8f0ef,#78d6d3)}
+.planet.neptune .planet-core{background:linear-gradient(180deg,#7ea1ff,#3056c2)}
+
+/* Saturn rings */
+.planet .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotateX(65deg);border-radius:50%;pointer-events:none;background:conic-gradient(from 90deg, rgba(210,180,120,0.85), rgba(210,180,120,0.25) 25%, rgba(200,170,120,0.15));box-shadow:0 6px 18px rgba(0,0,0,0.6);opacity:0.95}
+
+/* shadow and lighting */
+.planet::before{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(120deg, rgba(255,255,255,0.06), rgba(0,0,0,0.4));pointer-events:none}
+
+/* Intro overlay / cinematic */
+#intro-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.2) 40%, rgba(0,0,0,0.85) 100%);backdrop-filter:blur(2px);transition:opacity 700ms ease,visibility 700ms;}
+#intro-overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
+#intro-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.intro-message{position:relative;z-index:52;color:var(--accent-gold);font-family:'Space Grotesk', Inter, sans-serif;font-weight:700;font-size:22px;padding:12px 22px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));box-shadow:0 10px 40px rgba(0,0,0,0.6)}
+
+/* Fire/meteor fallback for reduced-motion: overlay will be skipped entirely */
+@media (prefers-reduced-motion: reduce){
+  #intro-overlay{display:none !important}
+}
+
+/* orbit visuals */
+.solar-scene .orbit::before{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(var(--radius) * 2);height:calc(var(--radius) * 2);border-radius:50%;border:1px dashed rgba(255,255,255,0.03)}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* atomic prefers-reduced-motion handling */
+@media (prefers-reduced-motion: reduce){
+  .solar-scene .orbit{animation:none !important}
+}
+
+/* --- Premium features styles --- */
+.globe-panel{position:relative;width:100%;height:360px;margin-top:12px;border-radius:12px;overflow:hidden;display:block}
+.globe-panel.hidden{display:none}
+#globe{width:100%;height:100%;display:block;background:linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.2))}
+
+/* trails overlay */
+#trails-canvas, #ripple-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#trails-canvas{mix-blend-mode:lighter}
+#ripple-canvas{mix-blend-mode:screen}
+
+/* cinematic panel styling for globe */
+.card.hero .hero-head{display:flex;justify-content:space-between;align-items:center}
+.hero-actions{display:flex;gap:8px}
+
+/* weather card */
+.weather-card{min-width:260px;max-width:340px}
+.weather-card h2{display:flex;align-items:center;gap:10px}
+.weather-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.02)}
+.gauge{width:72px;height:72px}
+.bar{height:10px;border-radius:8px;background:linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));overflow:hidden}
+.bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent-teal),var(--accent-gold));width:0;transition:width 700ms cubic-bezier(.2,.9,.2,1)}
+.radial{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--accent-teal) 0% 0%, rgba(255,255,255,0.02) 0%);box-shadow:0 6px 18px rgba(0,0,0,0.5)}
+
+/* drift topbar glow */
+.topbar::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 10% 20%, rgba(42,214,201,0.06), transparent 12%)}
+
+/* small responsive tweaks */
+@media (max-width:1100px){
+  .globe-panel{height:260px}
+}
+
+/* Sketchfab embed controls */
+.sketch-controls{display:inline-flex;align-items:center;gap:8px;margin-left:8px;color:var(--text-muted);font-size:13px}
+.sketch-controls input{width:14px;height:14px}
+
+/* placeholder image styling */
+.globe-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));}
+.globe-placeholder img{max-width:60%;max-height:60%;opacity:0.95}
+
+/* debug overlay */
+#debug-overlay{position:fixed;right:18px;bottom:18px;z-index:9999;background:rgba(10,10,12,0.9);color:#ffdca0;padding:12px 14px;border-radius:10px;max-width:360px;font-family:monospace;font-size:13px;box-shadow:0 10px 40px rgba(0,0,0,0.6)}
+#debug-overlay[hidden]{display:none}
